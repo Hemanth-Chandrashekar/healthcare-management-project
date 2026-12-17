@@ -1,3 +1,5 @@
+USE healthcare_management;
+
 /* ---------------------------------------------------------------------------
    3. SAMPLE DATA INSERTION
    The rows below reproduce the five departments, five doctors, five patients,

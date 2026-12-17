@@ -50,7 +50,7 @@ ALTER TABLE Patients ADD CONSTRAINT chk_patient_gender CHECK (gender IN ('Male',
 CREATE INDEX idx_appointments_date ON Appointments(appointment_date);
 
 /* ---------------------------------------------------------------------------
-   STORED PROCEDURE, USER-DEFINED FUNCTION AND TRIGGER
+   STORED PROCEDURE AND USER-DEFINED FUNCTION
 --------------------------------------------------------------------------- */
 DELIMITER //
 CREATE PROCEDURE GetPatientAppointments(IN p_patient_id INT)
@@ -71,15 +71,3 @@ RETURNS INT
 DETERMINISTIC
 READS SQL DATA
 RETURN (SELECT COUNT(*) FROM Appointments WHERE patient_id = p_patient_id);
-
-DELIMITER //
-CREATE TRIGGER trg_prevent_past_appointments
-BEFORE INSERT ON Appointments
-FOR EACH ROW
-BEGIN
-    IF NEW.appointment_date < CURDATE() THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Appointment date cannot be in the past';
-    END IF;
-END //
-DELIMITER ;

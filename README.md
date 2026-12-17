@@ -38,9 +38,9 @@ healthcare_management_project/
 | File | Description |
 |---|---|
 | `README.md` | Project overview, database structure and instructions for running the SQL files. |
-| `schema.sql` | Creates the database and eight tables, defines the relationships and creates the views, constraints, index, stored procedure, function and trigger. |
+| `schema.sql` | Creates the database and eight tables, defines the relationships and creates the views, constraints, index, stored procedure and function. |
 | `seed_data.sql` | Inserts the sample departments, doctors, patients, appointments, medical records, prescriptions, medications and prescription items. |
-| `queries.sql` | Contains CRUD demonstrations, view queries, transaction examples, basic SQL queries, joins, aggregate queries, subqueries, CTEs, window functions and verification queries. |
+| `queries.sql` | Contains CRUD demonstrations, view queries, transaction examples, basic SQL queries, joins, aggregate queries, subqueries, CTEs, window functions and verification queries. It also creates the trigger, after the sample data has been inserted. |
 | `erd/er_diagram.png` | Entity-relationship diagram showing the database tables, attributes and relationships. |
 
 ## Requirements

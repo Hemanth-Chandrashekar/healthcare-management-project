@@ -1,3 +1,5 @@
+USE healthcare_management;
+
 /* ---------------------------------------------------------------------------
    4. CRUD DEMONSTRATIONS
    The UPDATE below reproduces the completed status update for appointment 5.
@@ -188,6 +190,24 @@ SELECT TABLE_NAME, INDEX_NAME, COLUMN_NAME, NON_UNIQUE FROM information_schema.S
 --------------------------------------------------------------------------- */
 CALL GetPatientAppointments(1);
 SELECT CountPatientAppointments(1) AS total_appointments;
+
+/* ---------------------------------------------------------------------------
+   TRIGGER
+   Created here, after the sample data, because it rejects past dates and the
+   sample appointments are from April 2025.
+--------------------------------------------------------------------------- */
+DELIMITER //
+CREATE TRIGGER trg_prevent_past_appointments
+BEFORE INSERT ON Appointments
+FOR EACH ROW
+BEGIN
+    IF NEW.appointment_date < CURDATE() THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Appointment date cannot be in the past';
+    END IF;
+END //
+DELIMITER ;
+
 
 /* ---------------------------------------------------------------------------
    12. FINAL VERIFICATION QUERIES
