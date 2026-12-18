@@ -68,4 +68,4 @@ The SQL files can also be opened and executed in MySQL Workbench. The statements
 
 ## Demonstration video
 
-Video link: [Insert demonstration video URL]
+Video link: https://youtu.be/TlM_w7pLOps
